@@ -268,26 +268,25 @@ class _BotScreenState extends State<BotScreen> {
           .collection('users')
           .doc(currentUser.uid)
           .set({
-            'uid': currentUser.uid,
-            'name':
-                _name ??
-                _currentUserModel?.name ??
-                currentUser.displayName ??
-                'User',
-            'email': currentUser.email ?? '',
-            'age': _age ?? _currentUserModel?.age ?? 0,
-            'gender': _gender ?? _currentUserModel?.gender,
-            'preferredGender':
-                _preferredGender ?? _currentUserModel?.preferredGender,
-            'interests': _selectedInterests.isNotEmpty
-                ? _selectedInterests
-                : _currentUserModel?.interests ?? [],
-            'preferredAgeRange': {
-              'min': _preferredAgeRange.start.toInt(),
-              'max': _preferredAgeRange.end.toInt(),
-            },
-            'lastUpdated': FieldValue.serverTimestamp(),
-          }, SetOptions(merge: true));
+        'uid': currentUser.uid,
+        'name': _name ??
+            _currentUserModel?.name ??
+            currentUser.displayName ??
+            'User',
+        'email': currentUser.email ?? '',
+        'age': _age ?? _currentUserModel?.age ?? 0,
+        'gender': _gender ?? _currentUserModel?.gender,
+        'preferredGender':
+            _preferredGender ?? _currentUserModel?.preferredGender,
+        'interests': _selectedInterests.isNotEmpty
+            ? _selectedInterests
+            : _currentUserModel?.interests ?? [],
+        'preferredAgeRange': {
+          'min': _preferredAgeRange.start.toInt(),
+          'max': _preferredAgeRange.end.toInt(),
+        },
+        'lastUpdated': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
 
       _currentUserModel = await _getCurrentUserModel();
     } catch (e) {
@@ -634,9 +633,8 @@ class _BotScreenState extends State<BotScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
               ),
-              keyboardType: _step == 4
-                  ? TextInputType.number
-                  : TextInputType.text,
+              keyboardType:
+                  _step == 4 ? TextInputType.number : TextInputType.text,
             ),
           ),
           const SizedBox(width: 8),
